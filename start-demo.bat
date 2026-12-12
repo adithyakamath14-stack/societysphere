@@ -24,6 +24,6 @@ timeout /t 4 >nul
 start "" http://localhost:5174/
 echo.
 echo SocietySphere: http://localhost:5174/login
-echo   live data (needs 'all'): resident2@example.com / resident123, security2@example.com / security123, admin1@society.com / admin123
+echo   live data (needs 'all'): sign in with the accounts made by backend\scripts\createDemoLogins.js
 echo   or press a Look around button for sample data
 if /i "%1"=="all" echo Nivora:        http://localhost:5173/

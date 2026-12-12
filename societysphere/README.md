@@ -30,14 +30,14 @@ Open `/login`. The badge in the top bar shows which mode you are in.
 - **Live data**: sign in with a real account. Everything is read from and written to the backend.
 - **Sample data**: "Look around with sample data" needs no backend. Changes reset on reload.
 
-Seeded accounts (from `npm run seed` in `backend/`):
+Sign-in details are not kept in this repository. Create your own set with the script in `backend/`:
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | `admin1@society.com` | `admin123` |
-| Resident | `resident1@example.com` | `resident123` |
-| Security | `security1@example.com` | `security123` |
-| Staff | `staff1@example.com` | `staff123` |
+```
+cd backend
+node scripts/createDemoLogins.js "Green Valley Apartments" "<a file outside the project>"
+```
+
+It creates one society admin, two residents (A Block 1001 and 1002), a guard and a maintenance staff member, each with a random password, and writes the passwords to the file you name. It also deactivates every other account (nothing is deleted). Emails look like `admin@societysphere.example`, `resident@...`, `resident2@...`, `security@...`, `staff@...`.
 
 `super_admin` and `vendor` accounts have no dashboard here and are turned away at sign-in.
 
@@ -54,7 +54,7 @@ Seeded accounts (from `npm run seed` in `backend/`):
 
 Sign-in is stored per browser profile, so two roles in the same browser would replace each other. Use three separate profiles (or one normal window, one private window, and a second browser).
 
-1. Resident signs in as `resident2@example.com` and the guard as `security2@example.com`. Both are in Green Valley Apartments with `admin1`. (`security1` belongs to a different society.)
+1. Resident signs in as `resident@societysphere.example`, the guard as `security@societysphere.example` and the admin as `admin@societysphere.example`. All three are in Green Valley Apartments.
 2. Resident: **Emergency**, pick a type, hold the button. The guard and admin windows show a dark banner within about 12 seconds, with a short beep once the page has been clicked. The guard presses "I am responding", the resident sees "Help is coming", the guard closes it with a note.
 3. Resident: **Deliveries**, "Expect a delivery". Guard: **Deliveries**, "Log arrival", then "Handed over". The resident's Home shows it at the gate in between.
 4. Resident: **Daily help**, "Add someone" and note the six digit code. Guard: **Daily help**, type the code, "Check in", later "Check out". The resident sees "Inside since..." and the attendance drawer fills in.
