@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Palette: warm off-white paper, dark ink, ONE amber accent. No gradients, glow or blur. */
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f7f2e8;
+  --color-paper-2: #eee6d4;
+  --color-paper-3: #e3d9c2;
+  --color-line: #d8ceb8;
+  --color-ink: #1c1915;
+  --color-ink-soft: #5c554a;
+  --color-amber: #e9a516;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Press-and-hold controls must not trigger text selection or the long-press menu on phones. */
+.no-callout {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}

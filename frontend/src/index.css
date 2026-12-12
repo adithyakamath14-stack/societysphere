@@ -1,0 +1,314 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 241 246 252;
+  --bg-tint: 222 236 252; /* the soft sky wash at the top of every page */
+  --surface: 255 255 255;
+  --sunken: 232 239 247;
+  --ink: 14 30 54;
+  --muted: 94 110 133;
+  --line: 221 230 241; /* dividers */
+  --edge: 203 214 228; /* outlines of fields, buttons, chips and cards */
+  --brand: 15 118 110;
+  --brand-strong: 17 94 89;
+  --brand-soft: 222 244 240;
+  --brand-ink: 255 255 255;
+  --amber-soft: 254 240 199;
+  --ok: 22 128 80;
+  --ok-soft: 220 245 231;
+  --danger: 207 49 59;
+  --danger-soft: 253 232 233;
+  --info: 37 99 235;
+  --info-soft: 224 236 254;
+  --side: 11 47 66;
+  --on-solid: 255 255 255;
+}
+
+/* Dark theme: a calm slate with a hint of teal. Surfaces step up in lightness (bg < sunken < surface)
+   so cards read as raised without needing shadows, and coloured fills are muted to avoid glare. */
+.dark {
+  --bg: 10 18 28;
+  --bg-tint: 14 32 50;
+  --surface: 18 29 42;
+  --sunken: 14 24 36;
+  --ink: 230 238 247;
+  --muted: 148 163 184;
+  --line: 38 54 74;
+  --edge: 44 62 84;
+  --brand: 94 205 190;
+  --brand-strong: 130 224 211;
+  --brand-soft: 20 56 62;
+  --brand-ink: 4 28 28;
+  --amber-soft: 62 48 12;
+  --ok: 88 190 138;
+  --ok-soft: 20 54 40;
+  --danger: 245 128 128;
+  --danger-soft: 70 28 34;
+  --info: 125 170 250;
+  --info-soft: 24 42 78;
+  --side: 7 16 26;
+  --on-solid: 6 24 24;
+}
+
+@layer base {
+  /* Scrolling still works everywhere (wheel, touch, keys); only the bulky scroll bar is not drawn. */
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  /* Native dropdown lists ignore the page colours on some systems (white text on white). Pin them. */
+  select option,
+  select optgroup {
+    background-color: rgb(var(--surface, var(--bg)));
+    color: rgb(var(--ink));
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    margin: 0;
+    background-image: linear-gradient(180deg, rgb(var(--bg-tint)) 0, rgb(var(--bg)) 360px);
+    background-repeat: no-repeat;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-brand-ink shadow-[0_6px_16px_-8px_rgb(var(--brand)/0.7)] hover:bg-brand-strong hover:shadow-[0_8px_20px_-8px_rgb(var(--brand)/0.8)];
+  }
+  .btn-secondary {
+    @apply btn border border-edge bg-surface text-ink hover:bg-sunken;
+  }
+  .btn-ghost {
+    @apply btn text-muted hover:bg-sunken hover:text-ink;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-on-solid hover:opacity-90;
+  }
+  .btn-ok {
+    @apply btn bg-ok text-on-solid hover:opacity-90;
+  }
+  .btn-sm {
+    @apply min-h-[36px] px-3 text-xs sm:min-h-[32px];
+  }
+  /* 16px on phones: anything smaller makes iOS zoom the page when a field is focused. */
+  .input {
+    @apply block min-h-[46px] w-full rounded-xl border border-edge bg-surface px-3 py-2 text-base text-ink sm:text-sm placeholder:text-muted/70 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 disabled:bg-sunken;
+  }
+  .label {
+    @apply mb-1 block text-sm font-semibold text-ink;
+  }
+  .panel {
+    @apply rounded-2xl border border-line bg-surface shadow-card dark:border-edge dark:shadow-none;
+  }
+  /* A card you can tap: lifts a little on hover. */
+  .panel-link {
+    @apply panel transition duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lift dark:hover:shadow-none;
+  }
+  /* Small caption above a group of facts. */
+  .caption {
+    @apply text-xs font-semibold text-muted;
+  }
+  .tag {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .tag-neutral {
+    @apply tag bg-sunken text-muted;
+  }
+  .tag-ok {
+    @apply tag bg-ok-soft text-ok;
+  }
+  .tag-warn {
+    @apply tag bg-amber-soft text-ink;
+  }
+  .tag-danger {
+    @apply tag bg-danger-soft text-danger;
+  }
+  .tag-info {
+    @apply tag bg-info-soft text-info;
+  }
+}
+
+/* The one signature element: a boom-barrier stripe, used on the sidebar edge and active nav state. */
+.hazard {
+  background-image: repeating-linear-gradient(-45deg, #f5a800 0 10px, rgb(var(--side)) 10px 20px);
+}
+
+@keyframes shimmer {
+  0% { background-position: 150% 0; }
+  100% { background-position: -50% 0; }
+}
+.skeleton {
+  background: linear-gradient(100deg, rgb(var(--sunken)) 35%, rgb(var(--surface)) 50%, rgb(var(--sunken)) 65%);
+  background-size: 250% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 10px;
+}
+.dark .skeleton {
+  background: linear-gradient(100deg, rgb(var(--sunken)) 35%, rgb(var(--line)) 50%, rgb(var(--sunken)) 65%);
+  background-size: 250% 100%;
+}
+
+/* Round spinner: a faint full ring with a bright arc that turns. Inherits the text colour. */
+.spinner {
+  display: inline-block;
+  border-radius: 9999px;
+  border: 2px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-top-color: currentColor;
+  animation: spin 0.7s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Full-screen and in-page loaders */
+@keyframes loader-pulse {
+  0% { transform: scale(0.85); opacity: 0.55; }
+  70%, 100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes loader-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes loader-bar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+.loader-ring { position: absolute; inset: 0; border-radius: 1.25rem; background: rgb(var(--brand) / 0.35); animation: loader-pulse 1.8s ease-out infinite; }
+.loader-ring.delay { animation-delay: 0.9s; }
+.loader-logo { animation: loader-bob 1.8s ease-in-out infinite; }
+.loader-track { position: relative; height: 4px; width: 9rem; overflow: hidden; border-radius: 9999px; background: rgb(var(--brand) / 0.15); }
+.loader-track::after { content: ''; position: absolute; inset: 0; width: 40%; border-radius: inherit; background: linear-gradient(90deg, rgb(var(--brand)), #16c28a); animation: loader-bar 1.2s ease-in-out infinite; }
+
+/* Pages ease in instead of snapping. */
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.page-in { animation: page-in 0.16s ease-out; }
+
+/* Sign-in screens */
+.auth-hero {
+  /* One hue, darker toward the bottom: teal into deep blue. */
+  background: linear-gradient(165deg, #0f6a70 0%, #0b3a50 52%, #082a3c 100%);
+}
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -14px, 0); }
+}
+.float-slow { animation: float-slow 9s ease-in-out infinite; }
+.float-slower { animation: float-slow 13s ease-in-out infinite reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton, .spinner, .loader-ring, .loader-logo, .loader-track::after, .page-in, .float-slow, .float-slower {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes bell-ring {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(14deg); }
+  30% { transform: rotate(-12deg); }
+  45% { transform: rotate(9deg); }
+  60% { transform: rotate(-6deg); }
+  75% { transform: rotate(3deg); }
+}
+@keyframes badge-pop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.bell-ring { transform-origin: 50% 10%; animation: bell-ring 1.2s ease-in-out; }
+.badge-pop { animation: badge-pop 0.35s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .bell-ring, .badge-pop { animation: none; }
+}
+
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.sheet-in { animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fade-in { animation: fade-in 0.2s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .sheet-in, .fade-in { animation: none; }
+}
+
+/* Ticket edge: two half-circles that bite into the sides of a pass, like a torn stub. */
+.ticket-notch::before,
+.ticket-notch::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: rgb(var(--bg));
+}
+.ticket-notch::before { left: -10px; }
+.ticket-notch::after { right: -10px; }
+
+/* A record opened from a notification flashes once so the person sees what the message was about. */
+@keyframes flash-ring {
+  0%, 60% { box-shadow: 0 0 0 3px rgb(var(--brand) / 0.55); background-color: rgb(var(--brand) / 0.08); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--brand) / 0); }
+}
+.flash-highlight { animation: flash-ring 3.4s ease-out; border-radius: 0.75rem; }
+
+/* ---------- Weather and city updates ---------- */
+
+/* The sky behind the weather card follows the weather: day blue, cloud, rain, storm, night. Text on it is white. */
+.sky {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(160deg, #1f5fd0 0%, #3a82e6 55%, #5a9bf0 100%);
+}
+.sky::before,
+.sky::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.13);
+  pointer-events: none;
+}
+.sky::before { width: 11rem; height: 11rem; right: -3rem; top: -4rem; }
+.sky::after { width: 8rem; height: 8rem; left: -2rem; bottom: -3.5rem; background: rgb(255 255 255 / 0.08); }
+.sky-cloud { background: linear-gradient(160deg, #35629f 0%, #5380b8 55%, #7aa0cf 100%); }
+.sky-rain { background: linear-gradient(160deg, #2f4766 0%, #4a6683 55%, #6a869f 100%); }
+.sky-storm { background: linear-gradient(160deg, #1f2740 0%, #384360 55%, #55617f 100%); }
+.sky-night { background: linear-gradient(160deg, #0c1b3d 0%, #1a3367 60%, #2b4a86 100%); }
+.glass {
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  backdrop-filter: blur(6px);
+}
