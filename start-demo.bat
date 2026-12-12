@@ -1,6 +1,6 @@
 @echo off
 rem One-click demo: opens SocietySphere (and optionally Nivora) in separate windows.
-rem Usage:  start-demo.bat          -> SocietySphere only (sample data, no database needed)
+rem Usage:  start-demo.bat          -> SocietySphere only (the backend must already be running)
 rem         start-demo.bat all      -> + the Express backend on :5000 + the Nivora frontend (MongoDB must be running)
 rem                                    Sign in at /login with real accounts for live data (see societysphere\README.md).
 
@@ -25,5 +25,4 @@ start "" http://localhost:5174/
 echo.
 echo SocietySphere: http://localhost:5174/login
 echo   live data (needs 'all'): sign in with the accounts made by backend\scripts\createDemoLogins.js
-echo   or press a Look around button for sample data
 if /i "%1"=="all" echo Nivora:        http://localhost:5173/

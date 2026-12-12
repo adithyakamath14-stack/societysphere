@@ -23,12 +23,11 @@ Or double-click `start-demo.bat all` in the parent folder (starts the backend, N
 
 Point at a different backend with `VITE_PROXY_TARGET=http://host:port npm run dev`, or set `VITE_API_URL` to call an API directly.
 
-## Two modes
+## Signing in
 
-Open `/login`. The badge in the top bar shows which mode you are in.
+Open `/login`.
 
-- **Live data**: sign in with a real account. Everything is read from and written to the backend.
-- **Sample data**: "Look around with sample data" needs no backend. Changes reset on reload.
+Sign in with a real account. Everything is read from and written to the backend, so the backend (port 5000) and MongoDB must be running.
 
 Sign-in details are not kept in this repository. Create your own set with the script in `backend/`:
 

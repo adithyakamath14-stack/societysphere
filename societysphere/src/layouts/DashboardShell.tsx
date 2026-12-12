@@ -4,9 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { logout } from "@/api/auth";
 import { useSession } from "@/api/session";
-import { ApiLogButton, ApiLogPanel } from "@/components/dev/ApiLog";
 import { Wordmark } from "@/components/landing/Wordmark";
-import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
 
 export type NavItem = { to: string; label: string; icon: LucideIcon; end?: boolean; badge?: number };
@@ -17,10 +15,8 @@ type Props = { role: string; person: string; place: string; groups: NavGroup[]; 
 /** The frame every role's dashboard sits in: sidebar on wide screens, slide-in menu on phones. */
 export function DashboardShell({ role, person, place, groups, banner }: Props) {
   const [menu, setMenu] = useState(false);
-  const [logOpen, setLogOpen] = useState(false);
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const live = useSession()?.mode === "live";
 
   // close the phone menu after navigating
   useEffect(() => {
@@ -131,8 +127,6 @@ export function DashboardShell({ role, person, place, groups, banner }: Props) {
             <span className="text-[14px] font-medium lg:hidden">{role}</span>
           </div>
           <div className="flex items-center gap-3">
-            <ApiLogButton open={logOpen} onClick={() => setLogOpen((v) => !v)} />
-            <Badge tone={live ? "amber" : "outline"}>{live ? "Live data" : "Sample data"}</Badge>
             <div className="hidden items-center gap-2.5 sm:flex">
               <span className="grid size-8 place-items-center rounded-full bg-ink text-[13px] font-semibold text-paper" aria-hidden>
                 {person
@@ -150,7 +144,6 @@ export function DashboardShell({ role, person, place, groups, banner }: Props) {
         <main className="mx-auto w-full max-w-[84rem] px-4 py-6 sm:px-6 sm:py-8">
           <Outlet />
         </main>
-        {logOpen && <ApiLogPanel onClose={() => setLogOpen(false)} />}
       </div>
     </div>
   );

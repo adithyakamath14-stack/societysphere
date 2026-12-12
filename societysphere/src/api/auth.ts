@@ -4,7 +4,6 @@ import { DEMO, readyStore, sessionStore, setSession, type Me, type Role } from "
 import { resetToSample } from "./stores";
 import { setToken } from "./token";
 import { resetActivity } from "./activity";
-import { clearLog } from "./log";
 
 /** The backend has more roles than the dashboards. This maps the ones we have a dashboard for. */
 const ROLE_OF: Record<string, Role> = { society_admin: "admin", resident: "resident", security: "security", guard_admin: "security", staff: "staff" };
@@ -35,7 +34,6 @@ export async function login(email: string, password: string): Promise<Me> {
 /** Explore with sample data. Nothing is sent to the backend. */
 export function demoLogin(role: Role): Me {
   stopPolling();
-  clearLog();
   setToken(null);
   resetToSample();
   resetActivity();
@@ -45,7 +43,6 @@ export function demoLogin(role: Role): Me {
 
 export function logout() {
   stopPolling();
-  clearLog();
   setToken(null);
   setSession(null);
   resetToSample();

@@ -1,12 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { demoLogin, login } from "@/api/auth";
-import { HOME, ROLE_LABEL, useSession, type Role } from "@/api/session";
+import { login } from "@/api/auth";
+import { HOME, useSession } from "@/api/session";
 import { Wordmark } from "@/components/landing/Wordmark";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/Fields";
-
-const ROLES: { role: Role }[] = [{ role: "admin" }, { role: "resident" }, { role: "security" }, { role: "staff" }];
 
 export default function Login() {
   const me = useSession();
@@ -45,7 +43,7 @@ export default function Login() {
         </Link>
       </header>
 
-      <main className="mx-auto grid max-w-5xl gap-8 px-5 pt-6 pb-16 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:pt-14">
+      <main className="mx-auto grid max-w-5xl gap-8 px-5 pt-6 pb-16 sm:px-8 lg:pt-14">
         <section aria-labelledby="signin">
           <h1 id="signin" className="text-[clamp(2rem,4vw,3rem)] leading-[1.05] font-semibold">
             Sign in to your society.
@@ -66,25 +64,6 @@ export default function Login() {
           </form>
         </section>
 
-        <section aria-labelledby="try" className="space-y-8 lg:pt-2">
-          <div>
-            <h2 id="try" className="text-[19px] font-semibold">No backend? Look around with sample data.</h2>
-            <p className="mt-1 text-[14.5px] text-ink-soft">Nothing is saved or sent anywhere. Changes reset when you reload.</p>
-            <div className="mt-4 flex flex-wrap gap-2.5">
-              {ROLES.map(({ role }) => (
-                <Button
-                  key={role}
-                  onClick={() => {
-                    const user = demoLogin(role);
-                    navigate(HOME[user.role], { replace: true });
-                  }}
-                >
-                  {ROLE_LABEL[role]}
-                </Button>
-              ))}
-            </div>
-          </div>
-        </section>
       </main>
     </div>
   );

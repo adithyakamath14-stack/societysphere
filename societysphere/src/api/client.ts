@@ -1,4 +1,3 @@
-import { record } from "./log";
 import { getToken } from "./token";
 
 /**
@@ -34,20 +33,9 @@ function messageFrom(data: unknown, status: number): string {
   return `Something went wrong (error ${status}). Try again.`;
 }
 
-/** One short line for the log: the server's message, or how many rows came back ("12 visitors"). */
-function summarise(data: unknown): string | undefined {
-  const d = data as Record<string, unknown> | null;
-  if (!d) return undefined;
-  if (typeof d.message === "string") return d.message;
-  const list = Object.entries(d).find(([, v]) => Array.isArray(v));
-  return list ? `${(list[1] as unknown[]).length} ${list[0]}` : undefined;
-}
-
 export async function request<T = Record<string, unknown>>(path: string, init: Init = {}): Promise<T> {
   const token = getToken();
   const method = init.method ?? "GET";
-  const started = performance.now();
-  const ms = () => Math.round(performance.now() - started);
   let res: Response;
   try {
     res = await fetch(`${API_URL}${path}`, {
@@ -56,11 +44,9 @@ export async function request<T = Record<string, unknown>>(path: string, init: I
       body: init.body === undefined ? undefined : JSON.stringify(init.body),
     });
   } catch {
-    record({ method, path, status: 0, ms: ms(), body: init.body, message: "Cannot reach the server" });
     throw new ApiError("Cannot reach the server. Check that the backend is running on port 5000.", 0);
   }
   const data = await res.json().catch(() => null);
-  record({ method, path, status: res.status, ms: ms(), body: init.body, message: res.ok ? summarise(data) : messageFrom(data, res.status) });
   if (!res.ok || (data && (data as { success?: boolean }).success === false)) {
     if (res.status === 401 && token && !path.startsWith("/auth/login")) onUnauthorized?.();
     throw new ApiError(messageFrom(data, res.status), res.status);

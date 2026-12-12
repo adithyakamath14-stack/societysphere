@@ -36,7 +36,6 @@ import type {
 } from "@/types/domain";
 import { activityStore } from "./activity";
 import { request } from "./client";
-import { withQuiet } from "./log";
 import { setSession, sessionStore, type Me } from "./session";
 import * as S from "./stores";
 
@@ -579,7 +578,7 @@ export function startPolling(role: Me["role"]) {
     if (document.hidden || polling || sessionStore.get()?.mode !== "live") return;
     polling = true;
     try {
-      await withQuiet(() => Promise.all(HOT[role].map((k) => LOADERS[k]().catch(() => undefined))));
+      await Promise.all(HOT[role].map((k) => LOADERS[k]().catch(() => undefined)));
     } finally {
       polling = false;
     }
